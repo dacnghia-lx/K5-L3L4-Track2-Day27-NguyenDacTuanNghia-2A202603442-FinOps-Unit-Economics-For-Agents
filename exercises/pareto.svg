@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="532" viewBox="0 0 960 532" font-family="Segoe UI, sans-serif" fill="#15324a">
+<title>Chi phí và tỷ lệ giải quyết trên 1.000 ticket giả lập</title>
+<rect width="960" height="532" fill="#fff"/>
+<text x="34" y="37" font-size="24" font-weight="bold">Ngưỡng 0,6 có chi phí thấp nhất trong các cấu hình đạt 90%</text>
+<text x="35" y="67" font-size="16">Tỷ lệ giải quyết · 1.000 ticket · Chỉ tính chi phí model · Nhãn số biểu thị ngưỡng chuyển sang Sonnet</text>
+<path d="M85 436.0 H895" stroke="#dbe5ec"/><text x="72" y="441.0" text-anchor="end">80%</text>
+<path d="M85 351.0000000000001 H895" stroke="#dbe5ec"/><text x="72" y="356.0000000000001" text-anchor="end">85%</text>
+<path d="M85 266.0 H895" stroke="#dbe5ec"/><text x="72" y="271.0" text-anchor="end">90%</text>
+<path d="M85 181.00000000000014 H895" stroke="#dbe5ec"/><text x="72" y="186.00000000000014" text-anchor="end">95%</text>
+<path d="M85 96.00000000000006 H895" stroke="#dbe5ec"/><text x="72" y="101.00000000000006" text-anchor="end">100%</text>
+<path d="M85.0 436 v6" stroke="#789"/><text x="85.0" y="466" text-anchor="middle">0</text>
+<path d="M175.0 436 v6" stroke="#789"/><text x="175.0" y="466" text-anchor="middle">1</text>
+<path d="M265.0 436 v6" stroke="#789"/><text x="265.0" y="466" text-anchor="middle">2</text>
+<path d="M355.0 436 v6" stroke="#789"/><text x="355.0" y="466" text-anchor="middle">3</text>
+<path d="M445.0 436 v6" stroke="#789"/><text x="445.0" y="466" text-anchor="middle">4</text>
+<path d="M535.0 436 v6" stroke="#789"/><text x="535.0" y="466" text-anchor="middle">5</text>
+<path d="M625.0 436 v6" stroke="#789"/><text x="625.0" y="466" text-anchor="middle">6</text>
+<path d="M715.0 436 v6" stroke="#789"/><text x="715.0" y="466" text-anchor="middle">7</text>
+<path d="M805.0 436 v6" stroke="#789"/><text x="805.0" y="466" text-anchor="middle">8</text>
+<path d="M894.9999999999999 436 v6" stroke="#789"/><text x="894.9999999999999" y="466" text-anchor="middle">9</text>
+<text x="490" y="508" font-size="18" text-anchor="middle">USD / 1.000 ticket được giải quyết</text>
+<path d="M85 266 H895" stroke="#a3461a" stroke-width="2" stroke-dasharray="6 5"/><text x="891" y="254" text-anchor="end" fill="#a3461a">Mức tối thiểu 90%</text>
+<polyline points="129.27,405.40 176.18,356.10 215.26,310.20 264.49,257.50 309.28,201.40 434.62,145.30 643.06,130.00 858.59,124.90" fill="none" stroke="#277596" stroke-width="3"/>
+<circle cx="129.27" cy="405.40" r="5" fill="#277596" stroke="white" stroke-width="2"/>
+<text x="138.27" y="426.40" font-size="17" font-weight="bold" fill="#277596">0–0,3</text>
+<circle cx="176.18" cy="356.10" r="5" fill="#277596" stroke="white" stroke-width="2"/>
+<text x="185.18" y="377.10" font-size="17" font-weight="bold" fill="#277596">0,4</text>
+<circle cx="215.26" cy="310.20" r="5" fill="#277596" stroke="white" stroke-width="2"/>
+<text x="224.26" y="331.20" font-size="17" font-weight="bold" fill="#277596">0,5</text>
+<circle cx="264.49" cy="257.50" r="9" fill="#07805d" stroke="white" stroke-width="2"/>
+<text x="273.49" y="278.50" font-size="17" font-weight="bold" fill="#07805d">0,6 · 90,5%</text>
+<circle cx="309.28" cy="201.40" r="5" fill="#277596" stroke="white" stroke-width="2"/>
+<text x="318.28" y="222.40" font-size="17" font-weight="bold" fill="#277596">0,7</text>
+<circle cx="434.62" cy="145.30" r="5" fill="#277596" stroke="white" stroke-width="2"/>
+<text x="443.62" y="166.30" font-size="17" font-weight="bold" fill="#277596">0,8</text>
+<circle cx="643.06" cy="130.00" r="5" fill="#277596" stroke="white" stroke-width="2"/>
+<text x="652.06" y="151.00" font-size="17" font-weight="bold" fill="#277596">0,9</text>
+<circle cx="858.59" cy="124.90" r="5" fill="#277596" stroke="white" stroke-width="2"/>
+<text x="867.59" y="145.90" font-size="17" font-weight="bold" fill="#277596">1,0</text>
+<rect x="816.75" y="119.90" width="10" height="10" fill="#643990"/><text x="821.75" y="113.90" text-anchor="end" fill="#643990" font-weight="bold">Chỉ Sonnet</text></svg>

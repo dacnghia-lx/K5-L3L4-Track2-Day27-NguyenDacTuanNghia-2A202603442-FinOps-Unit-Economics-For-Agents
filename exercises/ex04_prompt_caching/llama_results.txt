@@ -1,0 +1,23 @@
+layout,order,cached_tokens,prompt_tokens,ttft_ms
+stable_first,A1,0,609,836.91
+stable_first,B2,588,609,87.73
+stable_first,C3,588,609,63.52
+stable_first,D4,588,609,66.61
+stable_first,E5,588,609,41.83
+stable_first,F6,588,609,54.89
+stable_first,G7,588,609,67.43
+stable_first,H8,588,609,59.23
+stable_first,I9,588,609,60.38
+stable_first,J0,588,609,65.64
+# stable_first median TTFT = 64.58 ms
+order_first,A1,0,609,835.04
+order_first,B2,8,609,780.66
+order_first,C3,8,609,814.80
+order_first,D4,8,609,837.56
+order_first,E5,8,609,784.21
+order_first,F6,8,609,793.08
+order_first,G7,8,609,895.43
+order_first,H8,8,609,824.02
+order_first,I9,8,609,795.81
+order_first,J0,8,609,777.37
+# order_first median TTFT = 805.31 ms

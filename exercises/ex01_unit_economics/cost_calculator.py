@@ -1,6 +1,6 @@
 """Bài 1 · Unit economics: cost per request và cost per resolved ticket.
 
-Điền các chỗ TODO, rồi chạy:
+Cách chạy:
     python ex01_unit_economics/cost_calculator.py
     pytest ex01_unit_economics
 """
@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # để import 
 
 from dataclasses import dataclass, field
 
-from common.pricing import (  # noqa: F401  (dùng khi bạn điền TODO)
+from common.pricing import (
     BATCH_DISCOUNT,
     CACHE_READ_MULT,
     CACHE_WRITE_MULT,
@@ -57,8 +57,13 @@ def rates_for(model: str, prompt_tokens: int) -> tuple[float, float]:
     - Nếu model có trong LONG_CONTEXT và prompt_tokens VƯỢT threshold (>, không phải >=)
       thì dùng giá long-context cho cả input và output.
     """
-    # TODO 1
-    raise NotImplementedError("TODO 1: rates_for")
+    if model not in PRICES:
+        raise ValueError(f"Unknown model: {model}")
+    rates = PRICES[model]
+    long_context = LONG_CONTEXT.get(model)
+    if long_context and prompt_tokens > long_context["threshold"]:
+        rates = long_context
+    return rates["input"], rates["output"]
 
 
 def request_cost(model: str, usage: Usage, ttl: str = "5m", batch: bool = False) -> float:
@@ -72,14 +77,20 @@ def request_cost(model: str, usage: Usage, ttl: str = "5m", batch: bool = False)
     Tất cả chia MTOK. Nếu batch=True thì nhân BATCH_DISCOUNT.
     Gợi ý: lấy giá bằng rates_for(model, usage.prompt_tokens).
     """
-    # TODO 2
-    raise NotImplementedError("TODO 2: request_cost")
+    input_rate, output_rate = rates_for(model, usage.prompt_tokens)
+    weighted_input = (
+        usage.uncached_input
+        + usage.cache_write * CACHE_WRITE_MULT[ttl]
+        + usage.cache_read * CACHE_READ_MULT[model]
+    )
+    cost = (weighted_input * input_rate + (usage.output + usage.reasoning) * output_rate) / MTOK
+    return cost * BATCH_DISCOUNT if batch else cost
 
 
 def ticket_cost(ticket: Ticket) -> float:
     """Tổng cost của một ticket = mọi model call + tool cost + human escalation cost."""
-    # TODO 3
-    raise NotImplementedError("TODO 3: ticket_cost")
+    calls = sum(request_cost(model, usage) for model, usage in ticket.calls)
+    return calls + ticket.tool_cost_usd + ticket.human_escalation_cost_usd
 
 
 def cost_per_resolved_ticket(tickets: list[Ticket]) -> float:
@@ -87,8 +98,8 @@ def cost_per_resolved_ticket(tickets: list[Ticket]) -> float:
 
     Không có ticket nào resolved -> trả về float("inf").
     """
-    # TODO 4
-    raise NotImplementedError("TODO 4: cost_per_resolved_ticket")
+    resolved = sum(ticket.resolved_by_agent for ticket in tickets)
+    return sum(map(ticket_cost, tickets)) / resolved if resolved else float("inf")
 
 
 # ----------------------------------------------------------------------------
@@ -132,3 +143,12 @@ if __name__ == "__main__":
           f"${cost_per_resolved_ticket(a):.4f}/resolved ticket")
     print(f"B · Haiku : ${request_cost('claude-haiku-5-5', call):.4f}/call, "
           f"${cost_per_resolved_ticket(b):.4f}/resolved ticket")
+
+    print("\nChi phí trên 100 ticket (USD)")
+    print("Cấu hình | Model | Tool | Chuyển người | Tổng | Đã giải quyết")
+    for label, tickets in (("A", a), ("B", b)):
+        tools = sum(t.tool_cost_usd for t in tickets)
+        human = sum(t.human_escalation_cost_usd for t in tickets)
+        total = sum(map(ticket_cost, tickets))
+        resolved = sum(t.resolved_by_agent for t in tickets)
+        print(f"{label:8} | {total - tools - human:5.2f} | {tools:4.2f} | {human:12.2f} | {total:5.2f} | {resolved}")

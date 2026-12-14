@@ -1,0 +1,28 @@
+ 1  same_answer=False  cosine=0.95391
+ 2  same_answer=False  cosine=0.96154
+ 3  same_answer=False  cosine=0.96518
+ 4  same_answer=False  cosine=0.96592
+ 5  same_answer=False  cosine=0.97309
+ 6  same_answer=False  cosine=0.94566
+ 7  same_answer=False  cosine=0.93929
+ 8  same_answer=False  cosine=0.95265
+ 9  same_answer=True   cosine=0.94384
+10  same_answer=True   cosine=0.99385
+11  same_answer=True   cosine=0.97071
+12  same_answer=True   cosine=0.94414
+13  same_answer=True   cosine=0.96031
+14  same_answer=True   cosine=0.97389
+15  same_answer=True   cosine=0.97676
+16  same_answer=True   cosine=0.97160
+
+entity_guard=False
+0.80  true=8  false=8  false_hit_rate=50.0%
+0.85  true=8  false=8  false_hit_rate=50.0%
+0.90  true=8  false=8  false_hit_rate=50.0%
+0.95  true=6  false=6  false_hit_rate=50.0%
+
+entity_guard=True
+0.80  true=8  false=0  false_hit_rate=0.0%
+0.85  true=8  false=0  false_hit_rate=0.0%
+0.90  true=8  false=0  false_hit_rate=0.0%
+0.95  true=6  false=0  false_hit_rate=0.0%
